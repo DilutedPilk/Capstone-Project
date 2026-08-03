@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from "express";
 import connectDB from './config/db.js';
+import users from './routes/auth.js'
 
 const PORT = 3000;
 const app = express();
@@ -8,6 +9,8 @@ const app = express();
 app.get("/", (req, res) =>{
     res.send("Hello World!");
 });
+
+app.use('/users', users)
 
 connectDB();
 
