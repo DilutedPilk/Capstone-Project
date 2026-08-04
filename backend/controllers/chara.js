@@ -1,0 +1,1 @@
+import chara from "../schemas/characters.js";

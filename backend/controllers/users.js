@@ -24,17 +24,19 @@ export const getAllUsers = async (req, res) => {
 
 export const logInUser = async (req, res) => {
 
-    let result = await users.create(req.body);
+    const { username, password } = req.body
 
     try {
-        const user = await users.findOne({ username: `${result.username}` })
+        const user = await users.findOne({ username: username })
 
-        if (!user) {
-            throw console.error("User does not exist");
-        } else if ( result.password != user.password ){
-            throw console.error("Password is incorrect");
+        if (user) {
+            if (user.password === password){
+                res.json("Confirmed")
+            } else {
+                throw console.error("Password incorrect");
+            }
         } else {
-            res.send(result).status(204);
+            throw console.error("User does not exist");
         }
 
     } catch (e) {
