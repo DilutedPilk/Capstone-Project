@@ -15,7 +15,14 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
-    }
+    },
+    characters: [
+        {
+            id: String,
+            required: false
+        }
+    ] 
+
 })
 
 export default mongoose.model("Users", userSchema);
