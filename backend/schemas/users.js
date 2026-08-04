@@ -16,13 +16,12 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    characters: [
-        {
-            id: String,
-            required: false
-        }
-    ] 
+    // characters: [
+    //     {
+    //         id: String,
+    //     }
+    // ] 
 
 })
 
-export default mongoose.model("Users", userSchema);
+export default mongoose.model("users", userSchema);

@@ -12,7 +12,6 @@ const charaSchema = new mongoose.Schema({
     },
     desc: {
         type: String,
-        required: false
     }
 
 })

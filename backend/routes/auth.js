@@ -1,8 +1,8 @@
 import express from 'express';
 import mongoose from 'mongoose';
-import db from '../db/conn.js';
-import users from '../schema/users.js';
-import { createUsers, getAllUsers } from '../controllers/users.js';
+import connectDB from '../config/db.js';
+import users from '../schemas/users.js';
+import { createUsers, getAllUsers, logInUser } from '../controllers/users.js';
 
 const router = express.Router();
 
@@ -12,6 +12,10 @@ router
 
 router 
     .route('/signup')
-    .post
+    .post(createUsers)
+
+router 
+    .route('/login')
+    .post(logInUser)
 
 export default router;
