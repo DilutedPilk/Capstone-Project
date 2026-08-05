@@ -17,12 +17,7 @@ router
 router
     .route('/:id')
     .get(getCharaByID)
-router
-    .route('/:id/patch')
     .patch(patchChara)
-
-router
-    .route('/:id/delete')
     .delete(deleteChara)
 
 
