@@ -6,6 +6,7 @@ import { getUsers, getCharacters, createCharacter, createUsers, deleteCharacter,
 
 import Nav from './components/Nav.jsx'
 import Home from './pages/Home.jsx'
+import CharacterDetails from './pages/Character.jsx'
 
 function App() {
 
@@ -24,7 +25,10 @@ function App() {
   return (
     <div className="bg-bgl"> 
       <Nav />
-      <Home chara={charas}/>
+      <Routes>
+          <Route path="/" element={<Home chara={charas}/>}/>
+          <Route path="/characters/:id" element={<CharacterDetails/>}/>
+      </Routes>
     </div>
   )
 }
