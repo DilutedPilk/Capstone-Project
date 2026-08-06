@@ -12,7 +12,6 @@ function App() {
   const [charas, setCharas] = useState([]);
 
   async function getData() {
-
     const data = await getCharacters();
     console.log(data)
     setCharas(data);
@@ -25,7 +24,7 @@ function App() {
   return (
     <> 
       <Nav />
-      <Home />
+      <Home chara={charas}/>
     </>
   )
 }
