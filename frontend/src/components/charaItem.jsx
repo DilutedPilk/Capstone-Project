@@ -1,13 +1,13 @@
-export default function Item({ chara }) {
+export default function Chara({ chara }) {
   const navigate = useNavigate();
 
   return (
     <div>
-      <img  src={chara.img} />
+      <img  src={chara.details.img} />
       <div>
-        <h3>{chara.name}</h3>
+        <h3>{chara.details.name}</h3>
         <br />
-        <p>{chara.description}</p>
+        <p>{chara.details.desc}</p>
       </div>
     </div>
   );
