@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router'
 import './styles/App.css'
 
@@ -9,14 +9,23 @@ import Home from './pages/Home.jsx'
 
 function App() {
 
+  const [charas, setCharas] = useState([]);
 
+  async function getData() {
+
+    const data = await getCharacters();
+    console.log(data)
+    setCharas(data);
+  }
+
+  useEffect(() => {
+    getData()
+  }, [])
 
   return (
     <> 
       <Nav />
-      <Routes>
-        
-      </Routes>
+      <Home />
     </>
   )
 }

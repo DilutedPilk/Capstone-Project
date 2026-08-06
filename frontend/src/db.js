@@ -1,4 +1,4 @@
-async function getUsers(query){
+export async function getUsers(query){
     try {
         const request = await fetch(`http://localhost:3000/api/users/${query}`)
         const result = await request.json();
@@ -8,7 +8,7 @@ async function getUsers(query){
     }
 }
 
-async function getCharacters(query){
+export async function getCharacters(query){
     try {
         const request = await fetch(`http://localhost:3000/api/characters/${query}`)
         const result = await request.json();
