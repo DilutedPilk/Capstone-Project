@@ -17,3 +17,43 @@ async function getCharacters(query){
         console.log(error)
     }
 }
+
+export async function createUsers(query) {
+    try {
+
+        // send this data as a POST request
+        const request = await fetch(`${BASE_URL}/api/users`, {
+            method: 'POST',
+            body: JSON.stringify(query),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+
+        const result = await response.json();
+        return result;
+
+    } catch (e) {
+        console.log(e);
+    }
+}
+
+export async function createCharacter(query) {
+    try {
+
+        // send this data as a POST request
+        const request = await fetch(`${BASE_URL}/api/character`, {
+            method: 'POST',
+            body: JSON.stringify(query),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+
+        const result = await response.json();
+        return result;
+
+    } catch (e) {
+        console.log(e);
+    }
+}
