@@ -76,3 +76,25 @@ export async function deleteCharacter(id) {
     }
 
 }
+
+export async function patchCharacter(query, id) {
+
+    const todo = todos.find((query) => query._id == id);
+
+    try {
+        const request = await fetch(`${BASE_URL}/api/character/${id}`, {
+            method: 'PATCH',
+            body: JSON.stringify(query),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+
+        const result = await response.json();
+
+        return result;
+
+    } catch (e) {   
+        console.log(e);
+    }
+}
