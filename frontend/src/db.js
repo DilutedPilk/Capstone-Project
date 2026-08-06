@@ -57,3 +57,22 @@ export async function createCharacter(query) {
         console.log(e);
     }
 }
+
+export async function deleteCharacter(id) {
+
+    try {
+
+        // delete the Character we clicked on using its id
+        const request = await fetch(`${BASE_URL}/api/character/${id}`, {
+            method: 'DELETE'
+        });
+
+        const result = await response.json();
+
+        return result;
+
+    } catch (e) {
+        console.log(e);
+    }
+
+}
