@@ -22,10 +22,10 @@ function App() {
   }, [])
 
   return (
-    <> 
+    <div className="bg-bgl"> 
       <Nav />
       <Home chara={charas}/>
-    </>
+    </div>
   )
 }
 
