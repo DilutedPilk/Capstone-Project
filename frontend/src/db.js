@@ -18,6 +18,16 @@ export async function getCharacters(){
     }
 }
 
+export async function getCharactersByID(query){
+    try {
+        const request = await fetch(`http://localhost:3000/api/characters/${query}`)
+        const result = await request.json();
+        return result
+    } catch (error) {
+        console.log(error)
+    }
+}
+
 export async function createUsers(query) {
     try {
 

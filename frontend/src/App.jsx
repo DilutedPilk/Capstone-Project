@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router'
 import './styles/App.css'
 
-import { getUsers, getCharacters, createCharacter, createUsers, deleteCharacter, patchCharacter  } from './db'
+import { getCharacters } from './db'
 
 import Nav from './components/Nav.jsx'
 import Home from './pages/Home.jsx'
 import CharacterDetails from './pages/Character.jsx'
 import LogInPage from './pages/Login.jsx'
+import SignUpPage from './pages/Signup.jsx'
 
 function App() {
 
@@ -30,6 +31,7 @@ function App() {
           <Route path="/" element={<Home chara={charas}/>}/>
           <Route path="/characters/:id" element={<CharacterDetails/>}/>
           <Route path="/login" element={<LogInPage />}/>
+          <Route path="/signup" element={<SignUpPage />}/>
       </Routes>
     </div>
   )
