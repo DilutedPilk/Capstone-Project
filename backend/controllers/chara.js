@@ -1,12 +1,18 @@
 import chara from "../schemas/Characters.js";
+import users from "../schemas/users.js"
 
 export const createChara = async (req, res) => {
     console.log("createChara")
     console.log(req.body)
     try {
-        let result = await chara.create(req.body);
-        res.send(result).status(204);
-
+        const user = await users.findByID(req.body.owner)
+        if (user) {
+            let result = await chara.create(req.body);
+            res.send(result).status(204);
+        } else {
+            throw console.error("Owner unavailable or does not exist.")
+        }
+        
     } catch (e) {
         console.log(e)
         res.send("Bad request").status(400);

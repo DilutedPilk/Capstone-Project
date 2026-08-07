@@ -39,7 +39,6 @@ export async function createUsers(query) {
                 'Content-Type': 'application/json'
             }
         })
-        console.log(request)
 
         const result = await request.json();
         return result;
@@ -59,7 +58,6 @@ export async function loginUsers(query) {
                 'Content-Type': 'application/json'
             }
         })
-        console.log(request)
 
         const result = await request.json();
         return result;
@@ -73,7 +71,7 @@ export async function createCharacter(query) {
     try {
 
         // send this data as a POST request
-        const request = await fetch(`http://localhost:3000/api/characters/`, {
+        const request = await fetch(`http://localhost:3000/api/characters/create`, {
             method: 'POST',
             body: JSON.stringify(query),
             headers: {

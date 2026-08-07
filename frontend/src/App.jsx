@@ -16,7 +16,6 @@ function App() {
 
   async function getData() {
     const data = await getCharacters();
-    console.log(data)
     setCharas(data);
   }
 
@@ -29,7 +28,7 @@ function App() {
       <Nav />
       <Routes>
           <Route path="/" element={<Home chara={charas}/>}/>
-          <Route path="/characters/:id" element={<CharacterDetails/>}/>
+          <Route path="/characters/:id" element={<CharacterDetails chara={charas}/>}/>
           <Route path="/login" element={<LogInPage />}/>
           <Route path="/signup" element={<SignUpPage />}/>
       </Routes>

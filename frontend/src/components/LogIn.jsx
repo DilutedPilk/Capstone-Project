@@ -1,8 +1,6 @@
 import { useState } from "react"
 import { loginUsers } from "../db";
 
-//fake login page, not using authorization for current version. Might add at some point.
-
 export default function LogIn() {
         const [username, setUser] = useState();
         const [password, setPass] = useState();
