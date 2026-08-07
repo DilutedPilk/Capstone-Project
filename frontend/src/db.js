@@ -39,6 +39,26 @@ export async function createUsers(query) {
     }
 }
 
+export async function loginUsers(query) {
+    try {
+        // send this data as a POST request
+        const request = await fetch(`http://localhost:3000/api/users/login`, {
+            method: 'POST',
+            body: JSON.stringify(query),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        console.log(request)
+
+        const result = await request.json();
+        return result;
+
+    } catch (e) {
+        console.log(e);
+    }
+}
+
 export async function createCharacter(query) {
     try {
 
