@@ -22,15 +22,16 @@ export async function createUsers(query) {
     try {
 
         // send this data as a POST request
-        const request = await fetch(`${BASE_URL}/api/users`, {
+        const request = await fetch(`http://localhost:3000/api/users/signup`, {
             method: 'POST',
             body: JSON.stringify(query),
             headers: {
                 'Content-Type': 'application/json'
             }
         })
+        console.log(request)
 
-        const result = await response.json();
+        const result = await request.json();
         return result;
 
     } catch (e) {
@@ -42,7 +43,7 @@ export async function createCharacter(query) {
     try {
 
         // send this data as a POST request
-        const request = await fetch(`${BASE_URL}/api/character`, {
+        const request = await fetch(`http://localhost:3000/api/characters/`, {
             method: 'POST',
             body: JSON.stringify(query),
             headers: {
@@ -50,7 +51,7 @@ export async function createCharacter(query) {
             }
         })
 
-        const result = await response.json();
+        const result = await request.json();
         return result;
 
     } catch (e) {
@@ -63,11 +64,11 @@ export async function deleteCharacter(id) {
     try {
 
         // delete the Character we clicked on using its id
-        const request = await fetch(`${BASE_URL}/api/character/${id}`, {
+        const request = await fetch(`http://localhost:3000/api/characters/${id}`, {
             method: 'DELETE'
         });
 
-        const result = await response.json();
+        const result = await request.json();
 
         return result;
 
@@ -82,7 +83,7 @@ export async function patchCharacter(query, id) {
     const todo = todos.find((query) => query._id == id);
 
     try {
-        const request = await fetch(`${BASE_URL}/api/character/${id}`, {
+        const request = await fetch(`http://localhost:3000/api/characters/${id}`, {
             method: 'PATCH',
             body: JSON.stringify(query),
             headers: {
@@ -90,7 +91,7 @@ export async function patchCharacter(query, id) {
             }
         })
 
-        const result = await response.json();
+        const result = await request.json();
 
         return result;
 
