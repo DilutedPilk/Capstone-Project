@@ -1,8 +1,8 @@
-function LogIn() {
+export default function LogIn() {
     return (
-        <div>
-            <input type="text" />
-            <input type="text" />
+        <div className="flex flex-col justify-center items-center">
+            <input className="bg-white border-2 border-black" type="text" />
+            <input className="bg-white border-2 border-black" type="text" />
         </div>
     )
 }

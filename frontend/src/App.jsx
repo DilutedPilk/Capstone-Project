@@ -7,6 +7,7 @@ import { getUsers, getCharacters, createCharacter, createUsers, deleteCharacter,
 import Nav from './components/Nav.jsx'
 import Home from './pages/Home.jsx'
 import CharacterDetails from './pages/Character.jsx'
+import LogInPage from './pages/Login.jsx'
 
 function App() {
 
@@ -23,11 +24,12 @@ function App() {
   }, [])
 
   return (
-    <div className="bg-bgl"> 
+    <div className="bg-bgl min-h-screen"> 
       <Nav />
       <Routes>
           <Route path="/" element={<Home chara={charas}/>}/>
           <Route path="/characters/:id" element={<CharacterDetails/>}/>
+          <Route path="/login" element={<LogInPage />}/>
       </Routes>
     </div>
   )
