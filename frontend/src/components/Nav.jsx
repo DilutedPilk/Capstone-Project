@@ -6,10 +6,10 @@ export default function Nav() {
 
     return (
         <nav className="bg-navl text-white text-2xl flex">
-            <h1 className="m-5">App</h1>
+            <button className="p-5 h-full hover:underline" onClick={() => navigate(`/`)}>App</button>
             <div className="ml-auto">
                 <button
-                    className="p-5 w-full"
+                    className="p-5 h-full hover:bg-emerald-800"
                     onClick={() => navigate(`/login`)}>
                     Log In
                 </button>
