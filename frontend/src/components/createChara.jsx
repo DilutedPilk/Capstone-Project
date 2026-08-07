@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { createCharacter } from "../db";
+import { useNavigate } from "react-router"
 
 export default function CreateCharacterForm() {
         const [owner, setOwner] = useState();
@@ -9,16 +10,17 @@ export default function CreateCharacterForm() {
         const [age, setAge] = useState();
         const [desc, setDesc] = useState();
         const [image, setImg] = useState();
+        const navigate = useNavigate();
 
         
 
         const handleSubmit = (e)=>{
-        e.preventDefault();
         try {
             console.log({owner})
             setDetails({name, gender, age, desc, image})
-            console.log(details)
+            console.log({details})
             createCharacter({owner, details})
+            navigate("/")
         } catch(e){
             console.log(e)
         }
@@ -44,7 +46,7 @@ export default function CreateCharacterForm() {
                     <input 
                         className="bg-white border-2 border-black m-3 rounded-sm" 
                         type="text" 
-                        name="Age"
+                        name="image"
                         onChange={(e)=> setImg(e.target.value)}
                     />
                 </div>
@@ -88,7 +90,7 @@ export default function CreateCharacterForm() {
                         onChange={(e)=> setDesc(e.target.value)}
                     />
                 </div>
-                <button className="p-5 m-5 rounded-xl bg-red-400 w-30 h-15" type="submit">Submit</button>
+                <button className="p-5 m-5 rounded-xl bg-red-400 w-30 h-15 hover:bg-red-200" type="submit">Submit</button>
             </form>
         </div>
     )

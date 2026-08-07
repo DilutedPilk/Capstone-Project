@@ -30,8 +30,6 @@ export async function getCharactersByID(query){
 
 export async function createUsers(query) {
     try {
-
-        // send this data as a POST request
         const request = await fetch(`http://localhost:3000/api/users/signup`, {
             method: 'POST',
             body: JSON.stringify(query),
@@ -50,7 +48,6 @@ export async function createUsers(query) {
 
 export async function loginUsers(query) {
     try {
-        // send this data as a POST request
         const request = await fetch(`http://localhost:3000/api/users/login`, {
             method: 'POST',
             body: JSON.stringify(query),
@@ -69,8 +66,7 @@ export async function loginUsers(query) {
 
 export async function createCharacter(query) {
     try {
-
-        // send this data as a POST request
+        console.log(query);
         const request = await fetch(`http://localhost:3000/api/characters/create`, {
             method: 'POST',
             body: JSON.stringify(query),
@@ -78,8 +74,9 @@ export async function createCharacter(query) {
                 'Content-Type': 'application/json'
             }
         })
-
+        console.log(request)
         const result = await request.json();
+        console.log(result);
         return result;
 
     } catch (e) {
@@ -90,9 +87,7 @@ export async function createCharacter(query) {
 export async function deleteCharacter(id) {
 
     try {
-
-        // delete the Character we clicked on using its id
-        const request = await fetch(`http://localhost:3000/api/characters/${id}`, {
+        const request = await fetch(`http://localhost:3000/api/characters/${id}/delete`, {
             method: 'DELETE'
         });
 
@@ -108,10 +103,10 @@ export async function deleteCharacter(id) {
 
 export async function patchCharacter(query, id) {
 
-    const todo = todos.find((query) => query._id == id);
+    const characters = characters.find((query) => query._id == id);
 
     try {
-        const request = await fetch(`http://localhost:3000/api/characters/${id}`, {
+        const request = await fetch(`http://localhost:3000/api/characters/${id}/patch`, {
             method: 'PATCH',
             body: JSON.stringify(query),
             headers: {
