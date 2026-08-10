@@ -33,14 +33,14 @@ export default function CharacterDetails({ chara }) {
 
     return (
         <div className="min-w-screen flex flex-col justify-center items-center m-5">
-            <img className="h-100 w-auto" src={arrayDetails[1]} alt="" />
+            <img className="h-100 w-auto rounded-lg shadow-lg" src={arrayDetails[1]} alt="" />
             <div className="text-4xl">{arrayDetails[0]}</div>
             <div>Age: {arrayDetails[3]}</div>
             <div>Gender: {arrayDetails[2]}</div>
             <div>Description: {arrayDetails[4]}</div>
             <div className="flex justify-center">
-                <button className="p-5 m-5 rounded-xl bg-red-600 w-30 h-15 text-white hover:bg-red-800" onClick={handleClick}>Delete</button>
-                <Link to="/"><button className="p-5 m-5 rounded-xl bg-red-400 hover:bg-red-200 w-30 h-15">Home</button></Link>
+                <button className="p-5 m-5 rounded-xl bg-red-600 w-30 h-15 text-white hover:bg-red-800 shadow-md" onClick={handleClick}>Delete</button>
+                <Link to="/"><button className="p-5 m-5 rounded-xl bg-red-400 hover:bg-red-200 w-30 h-15 shadow-md">Home</button></Link>
             </div>
         </div>
     );

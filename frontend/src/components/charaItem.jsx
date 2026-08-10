@@ -5,7 +5,7 @@ export default function Chara({ chara }) {
 
   return (
     <div 
-      className="text-white w-3xs border-4 border-borderl rounded-xl overflow-hidden bg-characard hover:bg-borderl shadow-lg"
+      className="text-white w-3xs border-4 border-borderl rounded-xl overflow-hidden shadow-md bg-characard hover:bg-borderl"
       onClick={() => navigate(`/characters/${chara._id}`)}
       role="button"
       >

@@ -87,7 +87,7 @@ export default function CreateCharacterForm() {
                     />
                 </div>
                 <div>
-                    <button className="p-5 m-5 rounded-xl bg-red-400 w-30 h-15 hover:bg-red-200" type="submit">Submit</button>
+                    <button className="p-5 m-5 rounded-xl bg-red-400 w-30 h-15 hover:bg-red-600 shadow-md" type="submit">Submit</button>
                 </div>
             </form>
         </div>

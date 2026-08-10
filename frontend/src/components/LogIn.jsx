@@ -41,7 +41,7 @@ export default function LogIn() {
                         onChange={(e)=> setPass(e.target.value)}
                     />
                 </div>
-                <button className="p-5 m-5 rounded-xl bg-red-400 w-30 h-15 self-end" type="submit">Log In</button>
+                <button className="p-5 m-5 rounded-xl bg-red-400 hover:bg-red-600 w-30 h-15 self-end shadow-md" type="submit">Log In</button>
             </form>
         </div>
     )
