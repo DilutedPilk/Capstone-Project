@@ -5,7 +5,8 @@ export const createChara = async (req, res) => {
     console.log("createChara")
     console.log(req.body)
     try {
-        const user = await users.findByID(req.body.owner)
+        console.log(req.body.owner)
+        const user = await users.findById(req.body.owner)
         if (user) {
             let result = await chara.create(req.body);
             res.send(result).status(204);
